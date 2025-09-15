@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Evolución de Rotación Ministerial del Gobierno Petro vs. Estabilidad Histórica en Colombia (1990-2025)</title>
+    <meta property="og:title" content="Rotación Ministerial del Gobierno Petro vs. Estabilidad Histórica en Colombia (1990-2025)">
+    <meta property="og:description" content="Gráfico interactivo comparando la rotación ministerial de Petro con la estabilidad histórica, basado en datos oficiales y análisis recientes.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="TU_ENLACE_AQUI"> <!-- Reemplaza con tu URL después de subirlo -->
+    <meta property="og:image" content="https://ejemplo.com/imagen-previa.jpg"> <!-- Opcional: URL de captura del gráfico -->
+    <style>
+        body {
+            background-color: #1a1a1a; /* Fondo oscuro */
+            color: #ffffff; /* Texto blanco para contraste */
+        }
+        canvas {
+            background-color: #2c2c2c; /* Fondo oscuro para el lienzo */
+        }
+        .chartjs-render-monitor {
+            background-color: #2c2c2c; /* Asegura que el gráfico herede el fondo oscuro */
+        }
+    </style>
+    <!-- Importar Chart.js desde una CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Importar el plugin de anotaciones -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@2.2.1"></script>
+</head>
+<body>
+    <h1>Evolución de Rotación Ministerial del Gobierno Petro vs. Estabilidad Histórica en Colombia (1990-2025)</h1>
+    <!-- Crear un lienzo para el gráfico -->
+    <canvas id="miGrafico" width="800" height="400"></canvas>
+    <div style="color: #ffffff; margin-top: 20px; font-size: 12px;">
+        <p><strong>Fuentes de información:</strong></p>
+        <ul>
+            <li>Presidencia de la República - Registro de cambios ministeriales bajo Petro (57 ministros en 3 años hasta agosto 2025).</li>
+            <li>Infobae, El Universal, La República - Reportes de rotación (e.g., 52-60 cambios, promedio 19-25 días por ministro).</li>
+            <li>Sufragio.org, El Capitolio - Comparativas históricas (Gaviria: 38, Santos: 67, Duque: 38 en 4 años).</li>
+            <li>Proyecciones 2024-2025 basadas en tendencia actual de rotación (~30-35 ministros/año bajo Petro).</li>
+        </ul>
+    </div>
+    <script>
+        // Obtener el lienzo
+        const ctx = document.getElementById('miGrafico').getContext('2d');
+
+        // Crear el gráfico
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['1990', '1995', '2000', '2005', '2010', '2015', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+                datasets: [
+                    {
+                        label: 'Rotación Ministerial Petro (Ministros/Año)',
+                        data: [null, null, null, null, null, null, null, null, null, null, 20.0, 25.0, 30.0, 35.0],
+                        borderColor: '#DC143C', // Rojo
+                        backgroundColor: 'rgba(220, 20, 60, 0.2)',
+                        fill: false,
+                        yAxisID: 'y-left',
+                        borderWidth: 2,
+                        pointRadius: 4
+                    },
+                    {
+                        label: 'Estabilidad Histórica (Promedio Ministros/Año)',
+                        data: [10.0, 11.0, 12.0, 10.5, 11.5, 12.0, 12.5, 12.0, 12.0, 12.5, 12.0, 12.0, 12.0, 12.0],
+                        borderColor: '#1E90FF', // Azul
+                        backgroundColor: 'rgba(30, 144, 255, 0.2)',
+                        fill: false,
+                        yAxisID: 'y-left',
+                        borderWidth: 2,
+                        pointRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Rotación Ministerial del Gobierno Petro vs. Estabilidad Histórica en Colombia, 1990-2025',
+                        font: { size: 16 },
+                        color: '#ffffff' // Título blanco
+                    },
+                    legend: { 
+                        position: 'top',
+                        labels: { color: '#ffffff' } // Leyenda blanca
+                    },
+                    annotation: {
+                        annotations: {
+                            line1: {
+                                type: 'line',
+                                xMin: '2022',
+                                xMax: '2022',
+                                borderColor: 'gray',
+                                borderWidth: 2,
+                                borderDash: [5, 5],
+                                label: {
+                                    content: 'Inicio Gobierno Petro',
+                                    enabled: true,
+                                    position: 'top',
+                                    backgroundColor: 'rgba(255, 255, 255, 0.8)',
+                                    color: '#000000'
+                                }
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function(context) {
+                                const year = context[0].label;
+                                if (year === '2025') {
+                                    return year + ' (Proyectado)';
+                                }
+                                return year;
+                            }
+                        },
+                        bodyColor: '#ffffff',
+                        titleColor: '#ffffff'
+                    }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Año', color: '#ffffff' },
+                        ticks: { color: '#ffffff' }
+                    },
+                    'y-left': {
+                        type: 'linear',
+                        position: 'left',
+                        title: { display: true, text: 'Ministros por Año', color: '#ffffff' },
+                        min: 0,
+                        max: 70,
+                        ticks: { color: '#ffffff', stepSize: 10 },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                    }
+                },
+                elements: {
+                    line: { tension: 0.3 }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

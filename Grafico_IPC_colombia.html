@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Evolución del IPC (Inflación Anual) en Colombia (2010-2025)</title>
+    <meta property="og:title" content="Evolución del IPC (Inflación Anual) en Colombia (2010-2025)">
+    <meta property="og:description" content="Gráfico interactivo con datos de inflación en Colombia, basado en fuentes oficiales como DANE y Banco Mundial.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="TU_ENLACE_AQUI"> <!-- Reemplaza con tu URL después de subirlo -->
+    <meta property="og:image" content="https://ejemplo.com/imagen-previa.jpg"> <!-- Opcional: URL de captura del gráfico -->
+    <style>
+        body {
+            background-color: #1a1a1a; /* Fondo oscuro */
+            color: #ffffff; /* Texto blanco para contraste */
+        }
+        canvas {
+            background-color: #2c2c2c; /* Fondo oscuro para el lienzo */
+        }
+        .chartjs-render-monitor {
+            background-color: #2c2c2c; /* Asegura que el gráfico herede el fondo oscuro */
+        }
+    </style>
+    <!-- Importar Chart.js desde una CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Importar el plugin de anotaciones -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@2.2.1"></script>
+</head>
+<body>
+    <h1>Evolución del IPC (Inflación Anual) en Colombia (2010-2025)</h1>
+    <!-- Crear un lienzo para el gráfico -->
+    <canvas id="miGrafico" width="800" height="400"></canvas>
+    <div style="color: #ffffff; margin-top: 20px; font-size: 12px;">
+        <p><strong>Fuentes de información:</strong></p>
+        <ul>
+            <li>Departamento Administrativo Nacional de Estadística (DANE) - IPC histórico anual (2010-2023).</li>
+            <li>Banco de la República y Banco Mundial - Datos de inflación anual (2010-2023).</li>
+            <li>Trading Economics y Datosmacro.com - Variaciones mensuales y anuales hasta agosto 2025 (4.9-5.1%).</li>
+            <li>Proyecciones 2024-2025 basadas en tendencias DANE y Presidencia.gov.co (estimado ~5.0% anual).</li>
+        </ul>
+    </div>
+    <script>
+        // Obtener el lienzo
+        const ctx = document.getElementById('miGrafico').getContext('2d');
+
+        // Crear el gráfico
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['2010', '2011', '2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+                datasets: [
+                    {
+                        label: 'Inflación Anual IPC (%)',
+                        data: [4.02, 3.73, 2.44, 1.94, 3.66, 6.77, 5.75, 4.09, 3.18, 3.80, 1.61, 5.62, 13.12, 9.28, 5.20, 5.00],
+                        borderColor: '#1E90FF', // Azul
+                        backgroundColor: 'rgba(30, 144, 255, 0.2)',
+                        fill: false,
+                        yAxisID: 'y-left',
+                        borderWidth: 2,
+                        pointRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Evolución del IPC (Inflación Anual) en Colombia, 2010-2025',
+                        font: { size: 16 },
+                        color: '#ffffff' // Título blanco
+                    },
+                    legend: { 
+                        position: 'top',
+                        labels: { color: '#ffffff' } // Leyenda blanca
+                    },
+                    annotation: {
+                        annotations: {
+                            line1: {
+                                type: 'line',
+                                xMin: '2022',
+                                xMax: '2022',
+                                borderColor: 'gray',
+                                borderWidth: 2,
+                                borderDash: [5, 5],
+                                label: {
+                                    content: 'Cambio Duque-Petro',
+                                    enabled: true,
+                                    position: 'top',
+                                    backgroundColor: 'rgba(255, 255, 255, 0.8)',
+                                    color: '#000000'
+                                }
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function(context) {
+                                const year = context[0].label;
+                                if (year === '2024' || year === '2025') {
+                                    return year + ' (Proyectado)';
+                                }
+                                return year;
+                            }
+                        },
+                        bodyColor: '#ffffff',
+                        titleColor: '#ffffff'
+                    }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Año', color: '#ffffff' },
+                        ticks: { color: '#ffffff' }
+                    },
+                    'y-left': {
+                        type: 'linear',
+                        position: 'left',
+                        title: { display: true, text: 'Inflación Anual IPC (%)', color: '#ffffff' },
+                        min: 0,
+                        max: 15,
+                        ticks: { color: '#ffffff', stepSize: 2 },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                    }
+                },
+                elements: {
+                    line: { tension: 0.3 }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

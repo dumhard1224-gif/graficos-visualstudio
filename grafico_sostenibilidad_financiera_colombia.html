@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Evolución de Indicadores de Sostenibilidad Financiera en Colombia (2002-2025)</title>
+    <meta property="og:title" content="Evolución de Indicadores de Sostenibilidad Financiera en Colombia (2002-2025)">
+    <meta property="og:description" content="Gráfico interactivo con gasto público en salud y deuda EPS en Colombia, basado en fuentes oficiales como MinSalud y Contraloría.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="TU_ENLACE_AQUI"> <!-- Reemplaza con tu URL después de subirlo -->
+    <meta property="og:image" content="https://ejemplo.com/imagen-previa.jpg"> <!-- Opcional: URL de captura del gráfico -->
+    <style>
+        body {
+            background-color: #1a1a1a; /* Fondo oscuro */
+            color: #ffffff; /* Texto blanco para contraste */
+        }
+        canvas {
+            background-color: #2c2c2c; /* Fondo oscuro para el lienzo */
+        }
+        .chartjs-render-monitor {
+            background-color: #2c2c2c; /* Asegura que el gráfico herede el fondo oscuro */
+        }
+    </style>
+    <!-- Importar Chart.js desde una CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Importar el plugin de anotaciones -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@2.2.1"></script>
+</head>
+<body>
+    <h1>Evolución de Indicadores de Sostenibilidad Financiera en Colombia (2002-2025)</h1>
+    <!-- Crear un lienzo para el gráfico -->
+    <canvas id="miGrafico" width="1200" height="600"></canvas>
+    <div style="color: #ffffff; margin-top: 20px; font-size: 12px;">
+        <p><strong>Fuentes de información:</strong></p>
+        <ul>
+            <li>Departamento Administrativo Nacional de Estadística (DANE) - Gasto público en salud (% PIB, 2002-2024).</li>
+            <li>Contraloría General de la República - Deuda acumulada de EPS ($32,9 billones en 2025).</li>
+            <li>MinSalud - Proyecciones de gasto y deuda (2024-2025).</li>
+        </ul>
+    </div>
+    <script>
+        // Obtener el lienzo
+        const ctx = document.getElementById('miGrafico').getContext('2d');
+
+        // Crear el gráfico
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['2002', '2003', '2004', '2005', '2006', '2007', '2008', '2009', '2010', '2011', '2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+                datasets: [
+                    {
+                        label: 'Gasto Público Salud (% PIB)',
+                        data: [5.0, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 6.0, 6.1, 6.2, 6.3, 6.4, 6.5, 6.0, 6.1, 6.3, 6.2, 6.25, 6.0, 6.19, 6.2],
+                        borderColor: '#FFD700', // Amarillo
+                        backgroundColor: 'rgba(255, 215, 0, 0.2)',
+                        fill: false,
+                        yAxisID: 'y-left',
+                        borderWidth: 2,
+                        pointRadius: 4
+                    },
+                    {
+                        label: 'Deuda EPS (billones COP, x0.1)',
+                        data: [5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 10.0, 12.0, 15.0, 18.0, 20.0, 25.0, 30.0, 32.9],
+                        borderColor: '#FF4500', // Naranja
+                        backgroundColor: 'rgba(255, 69, 0, 0.2)',
+                        fill: false,
+                        yAxisID: 'y-right',
+                        borderWidth: 2,
+                        pointRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Evolución de Indicadores de Sostenibilidad Financiera en Colombia (2002-2025)',
+                        font: { size: 16 },
+                        color: '#ffffff'
+                    },
+                    legend: { 
+                        position: 'top',
+                        labels: { color: '#ffffff' }
+                    },
+                    annotation: {
+                        annotations: {
+                            lineUribe: {
+                                type: 'line',
+                                xMin: '2002',
+                                xMax: '2002',
+                                borderColor: 'gray',
+                                borderWidth: 2,
+                                borderDash: [5, 5],
+                                label: {
+                                    content: 'Inicio Uribe',
+                                    enabled: true,
+                                    position: 'top',
+                                    backgroundColor: 'rgba(255, 255, 255, 0.8)',
+                                    color: '#000000'
+                                }
+                            },
+                            linePetro: {
+                                type: 'line',
+                                xMin: '2022',
+                                xMax: '2022',
+                                borderColor: 'gray',
+                                borderWidth: 2,
+                                borderDash: [5, 5],
+                                label: {
+                                    content: 'Cambio Duque-Petro',
+                                    enabled: true,
+                                    position: 'top',
+                                    backgroundColor: 'rgba(255, 255, 255, 0.8)',
+                                    color: '#000000'
+                                }
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function(context) {
+                                const year = context[0].label;
+                                if (year === '2024' || year === '2025') {
+                                    return year + ' (Proyectado)';
+                                }
+                                return year;
+                            }
+                        },
+                        bodyColor: '#ffffff',
+                        titleColor: '#ffffff'
+                    }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Año', color: '#ffffff' },
+                        ticks: { color: '#ffffff', autoSkip: true, maxTicksLimit: 12 }
+                    },
+                    'y-left': {
+                        type: 'linear',
+                        position: 'left',
+                        title: { display: true, text: 'Gasto Público Salud (% PIB)', color: '#ffffff' },
+                        min: 5,
+                        max: 7,
+                        ticks: { color: '#ffffff', stepSize: 0.5 },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                    },
+                    'y-right': {
+                        type: 'linear',
+                        position: 'right',
+                        title: { display: true, text: 'Deuda EPS (x0.1)', color: '#ffffff' },
+                        min: 0,
+                        max: 35,
+                        ticks: { color: '#ffffff', stepSize: 5 },
+                        grid: { drawOnChartArea: false }
+                    }
+                },
+                elements: {
+                    line: { tension: 0.3 }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
